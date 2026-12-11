@@ -12,15 +12,13 @@ def parse_event(line : str):
     except ValueError:
          raise ValueError
 
-from collections import defaultdict
-
 def count_levels(lines):
 
-     levels = defaultdict(int)
+     levels = {}
      for line in lines:
           try:
                level = parse_event(line)['level']
-               levels[level] += 1
+               levels[level] = levels.get(level, 0) + 1
           except ValueError:
                levels['BROKEN'] += 1
      return levels

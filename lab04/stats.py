@@ -23,18 +23,16 @@ def read_valid(lines: list[str]) -> list[dict]:
     return valid_records
 
 
-from collections import defaultdict
-
 def average_by_city(records: list[dict]) -> dict:
-    city_totals = defaultdict (float)
-    city_counts = defaultdict (int)
+    city_totals = {}
+    city_counts = {}
 
     for entry in records:
         city = entry['city']
         temperature = entry['temperature']
 
-        city_totals[city] += temperature
-        city_counts[city] += 1
+        city_totals[city] = city_totals.get(city, 0) + temperature
+        city_counts[city] = city_counts.get(city, 0) + 1
 
     averages = {city : round(city_totals[city] / city_counts[city], 1) for city in city_totals}
 
