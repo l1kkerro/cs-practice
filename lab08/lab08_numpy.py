@@ -59,3 +59,10 @@ print(changed_matrix)
 print(matrix)
 
 # ЗАДАНИЕ 6
+numbers = np.arange(12)
+table = numbers.reshape(3,4)
+transposed = table.T
+print(numbers.shape)
+print(table.shape)
+print(transposed.shape)
+# reshape(5, 3) вызывает ошибку, так как в numbers элементов меньше чем в матрице 5 на 3
